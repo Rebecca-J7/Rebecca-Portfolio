@@ -21,18 +21,21 @@ type Project = {
 // which are ordered by array position rather than any label matching.
 const PROJECTS: Project[] = [
   {
-    name: "MINI-L Compiler",
-    file: "compiler.ts",
-    ext: "C",
+    name: "SmellyCodeDetector",
+    file: "smellycodedetector.ts",
+    ext: "C++",
     extColor: "text-blue-300 bg-blue-500/10",
     bullets: [
-      "A compiler front-end for the MINI-L language, built with Flex for lexical analysis and Bison for parsing.",
-      "Covers tokenizing, grammar rules, and syntax-tree construction.",
-      "More info coming soon — this project is currently in progress.",
+      "implementing the RedundantCodeChecker and DeadCodeChecker classes, catching unused variables, redundant boolean logic, unreachable code, and unused functions via call-graph analysis.",
+      "Improved detection accuracy by extending dead-code analysis to handle pointer and virtual/polymorphic dispatch through points-to analysis, reducing false negatives in call-graph-based unused function detection.",
+      "Resolved a cross-platform architecture challenge by redesigning the parser from regex to the tree-sitter AST library, enabling a shared parsing pipeline reused by all 7+ detector classes on the team.",
+      "Enhanced tool usability by implementing an auto-fix feature that lets users apply automatic code corrections to 3 of 4 redundancy checks directly from detected warnings.",
     ],
-    image1: "/ComingSoon.jpg",
-    image2: "/ComingSoon.jpg",
-    tags: ["C", "Flex", "Bison"],
+    image1: "/SmellyCode1.png",
+    image2: "/SmellyCode2.png",
+    tags: ["C++", "Tree-Sitter AST Library", "Call-Graph Analysis"],
+    repo: "https://github.com/UCR-CS-179K-Summer-2026/project4",
+    live: "https://ucr-cs-179k-summer-2026.github.io/project4/",
   },
   {
     name: "Study Space",
@@ -290,10 +293,10 @@ function Key({
       onClick={onClick}
       className={`flex min-h-11 min-w-11 max-w-[112px] items-center justify-center whitespace-normal rounded-md px-2 py-1.5 text-center font-mono text-[8px] leading-[1rem] transition-all duration-200 sm:text-[9px] ${
         active
-          ? "scale-95 bg-[#B8A6FF] text-[#121018] shadow-[0_0_16px_2px_#B8A6FF80]"
+          ? "scale-95 bg-accent text-bg shadow-[0_0_16px_2px_rgb(var(--shadow-accent)/0.5)]"
           : interactive
-            ? "cursor-pointer bg-[#221E30] text-[#B8A6FF] hover:bg-[#2A2536]"
-            : "cursor-default bg-[#1A1723] text-[#4A4558]"
+            ? "cursor-pointer bg-surface-hover text-accent hover:bg-border"
+            : "cursor-default bg-surface-disabled text-text-disabled"
       }`}
     >
       {label}
@@ -306,30 +309,28 @@ export default function ProjectsPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-6 py-16 md:px-12">
-      <h1 className="mb-5 text-4xl font-semibold text-[#EDEAF6]">
-        // Projects
-      </h1>
-      <p className="mb-12 hidden font-mono text-sm text-[#9691AA] md:block">
+      <h1 className="mb-5 text-4xl font-semibold text-text">// Projects</h1>
+      <p className="mb-12 hidden font-mono text-sm text-text-secondary md:block">
         press a highlighted key to switch projects
       </p>
 
       {/* ── LAPTOP (desktop / tablet) ── */}
       <div className="hidden flex-col items-center md:flex">
         {/* screen */}
-        <div className="w-full max-w-4xl rounded-t-2xl border-[6px] border-b-0 border-[#2A2536] bg-[#0D0B12] p-3">
-          <div className="overflow-hidden rounded-lg border border-[#2A2536] bg-[#1C1926]">
-            <div className="flex items-center gap-1.5 border-b border-[#2A2536] px-4 py-2.5">
+        <div className="w-full max-w-4xl rounded-t-2xl border-[6px] border-b-0 border-border bg-surface-sunken p-3">
+          <div className="overflow-hidden rounded-lg border border-border bg-surface">
+            <div className="flex items-center gap-1.5 border-b border-border px-4 py-2.5">
               <span className="h-2.5 w-2.5 rounded-full bg-[#E2857A]/70" />
               <span className="h-2.5 w-2.5 rounded-full bg-[#E5C77A]/70" />
               <span className="h-2.5 w-2.5 rounded-full bg-[#8FE3C0]/70" />
-              <span className="ml-3 font-mono text-xs text-[#7C6A9C]">
+              <span className="ml-3 font-mono text-xs text-text-subtle">
                 {active.file}
               </span>
             </div>
 
             <div key={active.name} className="animate-[fadeIn_0.3s_ease] p-6">
               <div className="mb-3 flex items-center justify-between">
-                <h2 className="text-2xl font-semibold text-[#EDEAF6]">
+                <h2 className="text-2xl font-semibold text-text">
                   {active.name}
                 </h2>
                 <span
@@ -339,10 +340,10 @@ export default function ProjectsPage() {
                 </span>
               </div>
 
-              <ul className="mb-4 space-y-2 text-[15px] leading-relaxed text-[#C9C5D9]">
+              <ul className="mb-4 space-y-2 text-[15px] leading-relaxed text-text-muted">
                 {active.bullets.map((bullet) => (
                   <li key={bullet} className="flex gap-2">
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#B8A6FF]" />
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
                     <span>{bullet}</span>
                   </li>
                 ))}
@@ -352,19 +353,18 @@ export default function ProjectsPage() {
                 {active.tags.map((t) => (
                   <span
                     key={t}
-                    className="rounded-full bg-[#221E30] px-2.5 py-0.5 font-mono text-[12px] text-[#7C6A9C]"
+                    className="rounded-full bg-surface-hover px-2.5 py-0.5 font-mono text-[12px] text-text-subtle"
                   >
                     {t}
                   </span>
                 ))}
               </div>
 
-              {/* two image placeholders — swap for real screenshots */}
               <div className="mb-5 grid grid-cols-2 gap-3">
                 {[1, 2].map((i) => (
                   <div
                     key={i}
-                    className="flex h-52 items-center justify-center rounded-md border border-[#2A2536] bg-[#0D0B12]"
+                    className="flex h-52 items-center justify-center rounded-md border border-border bg-surface-sunken"
                   >
                     <img
                       src={i === 1 ? active.image1 : active.image2}
@@ -381,7 +381,7 @@ export default function ProjectsPage() {
                     href={active.repo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 font-mono text-sm text-[#9691AA] transition-colors hover:text-[#B8A6FF]"
+                    className="flex items-center gap-1.5 font-mono text-sm text-text-secondary transition-colors hover:text-accent"
                   >
                     <Github size={13} /> repo
                   </a>
@@ -391,7 +391,7 @@ export default function ProjectsPage() {
                     href={active.devpost}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 font-mono text-sm text-[#9691AA] transition-colors hover:text-[#B8A6FF]"
+                    className="flex items-center gap-1.5 font-mono text-sm text-text-secondary transition-colors hover:text-accent"
                   >
                     <ExternalLink size={13} /> devpost
                   </a>
@@ -401,7 +401,7 @@ export default function ProjectsPage() {
                     href={active.live}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 font-mono text-sm text-[#9691AA] transition-colors hover:text-[#B8A6FF]"
+                    className="flex items-center gap-1.5 font-mono text-sm text-text-secondary transition-colors hover:text-accent"
                   >
                     <ExternalLink size={13} /> live
                   </a>
@@ -411,7 +411,7 @@ export default function ProjectsPage() {
                     href={active.design}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 font-mono text-sm text-[#9691AA] transition-colors hover:text-[#B8A6FF]"
+                    className="flex items-center gap-1.5 font-mono text-sm text-text-secondary transition-colors hover:text-accent"
                   >
                     <ExternalLink size={13} /> design
                   </a>
@@ -422,10 +422,10 @@ export default function ProjectsPage() {
         </div>
 
         {/* hinge */}
-        <div className="h-2 w-full max-w-3xl rounded-b-sm bg-[#2A2536]" />
+        <div className="h-2 w-full max-w-3xl rounded-b-sm bg-border" />
 
         {/* keyboard base */}
-        <div className="-mt-px w-full max-w-4xl rounded-b-2xl border border-t-0 border-[#2A2536] bg-[#171420] px-8 py-6">
+        <div className="-mt-px w-full max-w-4xl rounded-b-2xl border border-t-0 border-border bg-surface-deep px-8 py-6">
           <div className="flex flex-col items-center gap-1.5">
             <div className="flex gap-1.5">
               {KEYBOARD_LAYOUT.slice(0, KEY_ROW.length).map(
@@ -471,7 +471,7 @@ export default function ProjectsPage() {
         </div>
       </div>
 
-      {/* ── MOBILE FALLBACK: simple tab buttons instead of a tiny unusable keyboard ── */}
+      {/* ── MOBILE FALLBACK ── */}
       <div className="md:hidden">
         <div className="mb-6 flex gap-2 overflow-x-auto pb-1">
           {PROJECTS.map((p) => (
@@ -480,8 +480,8 @@ export default function ProjectsPage() {
               onClick={() => setActive(p)}
               className={`shrink-0 rounded-full px-4 py-2 font-mono text-xs transition-colors ${
                 active.name === p.name
-                  ? "bg-[#B8A6FF] text-[#121018]"
-                  : "bg-[#221E30] text-[#9691AA] hover:text-[#EDEAF6]"
+                  ? "bg-accent text-bg"
+                  : "bg-surface-hover text-text-secondary hover:text-text"
               }`}
             >
               {p.name}
@@ -491,24 +491,24 @@ export default function ProjectsPage() {
 
         <div
           key={active.name}
-          className="animate-[fadeIn_0.3s_ease] overflow-hidden rounded-lg border border-[#2A2536] bg-[#1C1926]"
+          className="animate-[fadeIn_0.3s_ease] overflow-hidden rounded-lg border border-border bg-surface"
         >
-          <div className="flex items-center gap-1.5 border-b border-[#2A2536] px-4 py-2.5">
+          <div className="flex items-center gap-1.5 border-b border-border px-4 py-2.5">
             <span className="h-2.5 w-2.5 rounded-full bg-[#E2857A]/70" />
             <span className="h-2.5 w-2.5 rounded-full bg-[#E5C77A]/70" />
             <span className="h-2.5 w-2.5 rounded-full bg-[#8FE3C0]/70" />
-            <span className="ml-3 font-mono text-xs text-[#7C6A9C]">
+            <span className="ml-3 font-mono text-xs text-text-subtle">
               {active.file}
             </span>
           </div>
           <div className="p-5">
-            <h2 className="mb-2 text-xl font-semibold text-[#EDEAF6]">
+            <h2 className="mb-2 text-xl font-semibold text-text">
               {active.name}
             </h2>
-            <ul className="mb-4 space-y-2 text-[15px] leading-relaxed text-[#C9C5D9]">
+            <ul className="mb-4 space-y-2 text-[15px] leading-relaxed text-text-muted">
               {active.bullets.map((bullet) => (
                 <li key={bullet} className="flex gap-2">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#B8A6FF]" />
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
                   <span>{bullet}</span>
                 </li>
               ))}
@@ -517,7 +517,7 @@ export default function ProjectsPage() {
               {active.tags.map((t) => (
                 <span
                   key={t}
-                  className="rounded-full bg-[#221E30] px-2.5 py-0.5 font-mono text-[12px] text-[#7C6A9C]"
+                  className="rounded-full bg-surface-hover px-2.5 py-0.5 font-mono text-[12px] text-text-subtle"
                 >
                   {t}
                 </span>
@@ -527,9 +527,9 @@ export default function ProjectsPage() {
               {[1, 2].map((i) => (
                 <div
                   key={i}
-                  className="flex h-24 items-center justify-center rounded-md border border-[#2A2536] bg-[#0D0B12]"
+                  className="flex h-24 items-center justify-center rounded-md border border-border bg-surface-sunken"
                 >
-                  <ImageIcon size={16} className="text-[#4A4558]" />
+                  <ImageIcon size={16} className="text-text-disabled" />
                 </div>
               ))}
             </div>
@@ -539,7 +539,7 @@ export default function ProjectsPage() {
                   href={active.repo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 font-mono text-sm text-[#9691AA]"
+                  className="flex items-center gap-1.5 font-mono text-sm text-text-muted"
                 >
                   <Github size={13} /> repo
                 </a>
@@ -549,7 +549,7 @@ export default function ProjectsPage() {
                   href={active.live}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 font-mono text-sm text-[#9691AA]"
+                  className="flex items-center gap-1.5 font-mono text-sm text-text-muted"
                 >
                   <ExternalLink size={13} /> live
                 </a>

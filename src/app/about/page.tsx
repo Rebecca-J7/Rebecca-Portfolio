@@ -11,39 +11,38 @@ type SkillFileProps = {
   badgeColor: string;
 };
 
-// Editor-style window: title bar with traffic-light dots + filename tab
 function EditorWindow({ filename, children }: EditorWindowProps) {
   return (
-    <div className="overflow-hidden rounded-lg border border-[#2A2536] bg-[#1C1926]/80 backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-[#7F77DD] hover:shadow-[0_8px_30px_-8px_#7F77DD55]">
-      <div className="flex items-center gap-1.5 border-b border-[#2A2536] px-4 py-2.5">
+    <div className="overflow-hidden rounded-lg border border-border bg-surface/80 backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-accent-secondary hover:shadow-[0_8px_30px_-8px_rgb(var(--shadow-glow)/0.33)]">
+      <div className="flex items-center gap-1.5 border-b border-border px-4 py-2.5">
         <span className="h-2.5 w-2.5 rounded-full bg-[#E2857A]/70" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#E5C77A]/70" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#8FE3C0]/70" />
-        <span className="ml-3 font-mono text-xs text-[#7C6A9C]">
+        <span className="ml-3 font-mono text-xs text-text-subtle">
           {filename}
         </span>
       </div>
-      <div className="p-5 text-[15px] leading-relaxed text-[#C9C5D9]">
+      <div className="p-5 text-[15px] leading-relaxed text-text-muted">
         {children}
       </div>
     </div>
   );
 }
 
-// Folded-corner file icon for each skill, now with hover lift + glow to match the rest of the site
 function SkillFile({ name, badge, badgeColor }: SkillFileProps) {
   return (
     <div className="w-[104px]">
-      <div className="relative flex h-[124px] flex-col items-center rounded-md border border-[#2A2536] bg-[#1C1926]/80 px-2 pb-4 pt-2 backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-[#7F77DD] hover:shadow-[0_8px_24px_-8px_#7F77DD55]">
+      <div className="relative flex h-[124px] flex-col items-center rounded-md border border-border bg-surface/80 px-2 pb-4 pt-2 backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-accent-secondary hover:shadow-[0_8px_24px_-8px_rgb(var(--shadow-glow)/0.33)]">
         <div
           className="skillborder absolute right-0 top-0 h-0 w-0"
           style={{
             borderStyle: "solid",
             borderWidth: "0 14px 14px 0",
-            borderColor: "transparent #2A2536 transparent transparent",
+            borderColor:
+              "transparent rgb(var(--border)) transparent transparent",
           }}
         />
-        <span className="mb-2 text-center font-mono text-[10px] leading-tight text-[#9691AA]">
+        <span className="mb-2 text-center font-mono text-[10px] leading-tight text-text-secondary">
           {name}
         </span>
         <div
@@ -78,81 +77,89 @@ const other = [
 
 export default function AboutPage() {
   return (
-    <div className="relative flex flex-col items-center font-sans text-[#EDEAF6]">
+    <div className="relative flex flex-col items-center font-sans text-text">
       <main className="relative z-10 max-w-3xl px-8 py-16 md:px-16">
-        <h1 className="mb-10 text-4xl font-semibold">// About</h1>
+        <h1 className="mb-10 text-4xl font-semibold text-text">// About</h1>
 
         <div className="mb-16 space-y-5">
           <EditorWindow filename="intro.md">
-            Welcome to my portfolio! This started as my first individual
-            project, and I have kept building on it since. I aim tohighlight my
-            experience, skills, and the projects, along with my passion to
-            foster a positive impact with technology.
+            Welcome to my portfolio! This was my first personal project, and I
+            have continued to develop and build in various domains. I aim to
+            highlight my experience, skills, and the projects, along with my
+            passion to foster a social impact with technology.
           </EditorWindow>
 
           <EditorWindow filename="what-i-do.ts">
             <ul className="space-y-2">
               <li>
-                <span className="mr-2 font-mono text-[#7C6A9C]">//</span>
+                <span className="mr-2 font-mono text-text-subtle">//</span>
                 Building prototype devices with
-                <strong className="font-medium text-[#EDEAF6]">
+                <strong className="font-medium text-text">
                   {" "}
                   multi-purpose functions{" "}
                 </strong>{" "}
                 that are{" "}
-                <strong className="font-medium text-[#EDEAF6]">
+                <strong className="font-medium text-text">
                   cost-effective
                 </strong>{" "}
                 and{" "}
-                <strong className="font-medium text-[#EDEAF6]">
+                <strong className="font-medium text-text">
                   address real-life issues.
                 </strong>
               </li>
               <li>
-                <span className="mr-2 font-mono text-[#7C6A9C]">//</span>
+                <span className="mr-2 font-mono text-text-subtle">//</span>
                 Developing{" "}
-                <strong className="font-medium text-[#EDEAF6]">
+                <strong className="font-medium text-text">
                   productive and meaningful user interfaces (UI)
                 </strong>{" "}
                 that{" "}
-                <strong className="font-medium text-[#EDEAF6]">
+                <strong className="font-medium text-text">
                   foster an engaging user experience (UX).
                 </strong>
               </li>
               <li>
-                <span className="mr-2 font-mono text-[#7C6A9C]">//</span>
+                <span className="mr-2 font-mono text-text-subtle">//</span>
                 Learning and navigating skills in{" "}
-                <strong className="font-medium text-[#EDEAF6]">
+                <strong className="font-medium text-text">
                   software engineering and fullstack development.
                 </strong>
               </li>
               <li>
-                <span className="mr-2 font-mono text-[#7C6A9C]">//</span>
+                <span className="mr-2 font-mono text-text-subtle">//</span>
                 Advocating for{" "}
-                <strong className="font-medium text-[#EDEAF6]">
+                <strong className="font-medium text-text">
                   ethics in technology
                 </strong>{" "}
                 and tailoring projects to{" "}
-                <strong className="font-medium text-[#EDEAF6]">
+                <strong className="font-medium text-text">
                   social impact.
                 </strong>
               </li>
               <li>
-                <span className="mr-2 font-mono text-[#7C6A9C]">//</span>
-                Exploring emerging tech and observing how it impacts user
-                interaction
+                <span className="mr-2 font-mono text-text-subtle">//</span>
+                Exploring
+                <strong className="font-medium text-text">
+                  {" "}
+                  emerging tech
+                </strong>{" "}
+                and observing how it impacts
+                <strong className="font-medium text-text">
+                  {" "}
+                  user interaction.
+                </strong>{" "}
               </li>
               <li>
-                <span className="mr-2 font-mono text-[#7C6A9C]">//</span>Leading
-                in roles through multiple organizations to{" "}
-                <strong className="font-medium text-[#EDEAF6]">
+                <span className="mr-2 font-mono text-text-subtle">//</span>
+                Leading in roles through multiple organizations to{" "}
+                <strong className="font-medium text-text">
                   facilitate, promote, advise and complete tasks
                 </strong>{" "}
                 that foster{" "}
-                <strong className="font-medium text-[#EDEAF6]">
+                <strong className="font-medium text-text">
                   academic, professional, and personal development
                 </strong>{" "}
-                in engineering
+                in engineering.
               </li>
             </ul>
           </EditorWindow>
@@ -164,7 +171,7 @@ export default function AboutPage() {
           </h2>
 
           <div className="mb-8">
-            <p className="mb-3 font-mono text-xs tracking-widest text-[#7C6A9C]">
+            <p className="mb-3 font-mono text-xs tracking-widest text-text-subtle">
               LANGUAGES
             </p>
             <div className="flex flex-wrap gap-3">
@@ -180,7 +187,7 @@ export default function AboutPage() {
           </div>
 
           <div className="mb-8">
-            <p className="mb-3 font-mono text-xs tracking-widest text-[#7C6A9C]">
+            <p className="mb-3 font-mono text-xs tracking-widest text-text-subtle">
               FRAMEWORKS
             </p>
             <div className="flex flex-wrap gap-3">
@@ -196,7 +203,7 @@ export default function AboutPage() {
           </div>
 
           <div>
-            <p className="mb-3 font-mono text-xs tracking-widest text-[#7C6A9C]">
+            <p className="mb-3 font-mono text-xs tracking-widest text-text-subtle">
               OTHER
             </p>
             <div className="flex flex-wrap gap-3">

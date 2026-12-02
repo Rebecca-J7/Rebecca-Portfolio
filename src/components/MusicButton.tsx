@@ -18,16 +18,16 @@ const MusicButton: React.FC = () => {
   };
 
   return (
-    <div className="fixed right-8 top-20 z-40 flex animate-fade items-center gap-3 rounded-full border border-[#2A2536] bg-[#1C1926]/80 px-3 py-2 backdrop-blur hover:border-[#7F77DD] hover:shadow-[0_8px_30px_-8px_#7F77DD55]">
+    <div className="fixed right-8 top-20 z-40 flex animate-fade items-center gap-3 rounded-full border border-border bg-surface/80 px-3 py-2 backdrop-blur hover:border-accent-secondary hover:shadow-[0_8px_30px_-8px_rgb(var(--shadow-glow)/0.33)]">
       <button
         onClick={togglePlayPause}
         aria-label={isPlaying ? "Pause music" : "Play music"}
-        className="flex h-7 w-7 items-center justify-center rounded-full bg-[#B8A6FF]/15 text-[#B8A6FF] transition-colors hover:bg-[#B8A6FF]/25"
+        className="flex h-7 w-7 items-center justify-center rounded-full bg-accent/15 text-accent transition-colors hover:bg-accent/25"
       >
         {isPlaying ? <Pause size={14} /> : <Play size={14} />}
       </button>
 
-      <p className="font-mono text-xs text-[#9691AA]">lofi serendipity</p>
+      <p className="font-mono text-xs text-text-muted">lofi serendipity</p>
 
       <audio ref={audioRef} src="/btsserendipitylofi.mp3" />
     </div>
