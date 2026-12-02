@@ -2,6 +2,99 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  /* Dark theme (default) — all values are RGB triplets, no rgb() wrapper here */
+  --bg: 18 16 24;
+  --text: 237 234 246;
+  --text-muted: 201 197 217;
+  --text-secondary: 150 145 170;
+  --text-subtle: 124 106 156;
+  --text-faint: 92 86 112;
+  --text-disabled: 74 69 88;
+  --accent: 184 166 255;
+  --accent-secondary: 127 119 221;
+  --surface: 28 25 38;
+  --surface-hover: 34 30 48;
+  --surface-disabled: 26 23 35;
+  --surface-sunken: 13 11 18;
+  --surface-deep: 23 20 32;
+  --border: 42 37 54;
+
+  --glow-1: 127 119 221;
+  --glow-1-opacity: 0.2;
+  --glow-2: 184 166 255;
+  --glow-2-opacity: 0.1;
+  --bg-pattern-opacity: 0.15;
+  --bg-pattern-color: 124 106 156;
+
+  --shadow-glow: 127 119 221;
+  --shadow-accent: 184 166 255;
+}
+
+[data-theme="light"] {
+  --bg: 250 250 252;
+  --text: 26 24 37;
+  --text-muted: 82 80 107;
+  --text-secondary: 112 108 132;
+  --text-subtle: 156 151 181;
+  --text-faint: 180 176 199;
+  --text-disabled: 196 192 214;
+  --accent: 124 92 224;
+  --accent-secondary: 124 92 224;
+  --surface: 255 255 255;
+  --surface-hover: 241 238 250;
+  --surface-disabled: 244 242 248;
+  --surface-sunken: 239 237 245;
+  --surface-deep: 240 237 247;
+  --border: 229 226 237;
+
+  --glow-1: 124 92 224;
+  --glow-1-opacity: 0.16;
+  --glow-2: 184 166 255;
+  --glow-2-opacity: 0.14;
+  --bg-pattern-opacity: 0.12;
+  --bg-pattern-color: 124 92 224;
+
+  --shadow-glow: 124 92 224;
+  --shadow-accent: 124 92 224;
+}
+
+body {
+  background-color: rgb(var(--bg));
+  color: rgb(var(--text));
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+::selection {
+  background: rgb(var(--accent));
+  color: rgb(var(--bg));
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgb(var(--surface));
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--accent-secondary));
+  border-radius: 999px;
+  border: 2px solid rgb(var(--surface));
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--accent));
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--accent-secondary)) rgb(var(--surface));
+}
+
 @keyframes drift1 {
   0%,
   100% {
@@ -39,7 +132,10 @@
 
 @media (min-width: 768px) {
   .background-image {
-    background-image: radial-gradient(#7c6a9c 1px, transparent 1px);
+    background-image: radial-gradient(
+      rgb(var(--bg-pattern-color)) 1px,
+      transparent 1px
+    );
     background-size: 28px 28px;
   }
 }

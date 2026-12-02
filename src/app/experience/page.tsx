@@ -13,7 +13,19 @@ type Experience = {
 
 const EXPERIENCES: Experience[] = [
   {
-    filename: "engineersforgood.txt",
+    filename: "efg1.txt",
+    position: "Steward",
+    company: "Engineers For Good",
+    role: "Steward",
+    dates: "September 2026 - Present",
+    bullets: [
+      "Serve as the first touchpoint for students on campus who are looking to get involved in a high impact technical project.",
+      "Mentor and educate volunteers on how to contribute to EFG projects: setting up local enviornment, understanding workflows, familiarizing with techstack, creating PRs, and writing tests.",
+      "Attend weekly volunteer meetings and delegate tasks to volunteers according to their skill level and interests.",
+    ],
+  },
+  {
+    filename: "efg2.txt",
     position: "Software Engineer Volunteer",
     company: "Engineers For Good",
     role: "Software Engineer Volunteer",
@@ -24,6 +36,19 @@ const EXPERIENCES: Experience[] = [
       "Implemented a Google Gemini API connection and developed a service to generate infographics from prompt text, enabling automated content creation without user interaction.",
       "Tested and validated AI-generated outputs, integrating the service into the Newsletters platform and ensuring reliability for reuse across other services.",
       "Working on the full stack integration of sign up/log page.",
+    ],
+  },
+  {
+    filename: "efg3.txt",
+    position: "Software Engineer Intern",
+    company: "Engineers For Good",
+    role: "Software Engineer Intern",
+    dates: "June 2026 - September 2026",
+    bullets: [
+      "Built a reusable HTTP client (http-client.ts) to standardize API requests across the social amplification platform's frontend, reducing duplicate request logic across features.",
+      "Implemented secure sign-in functionality by building JWT token and session cookie generation on login, integrating a Firebase Admin SDK backend with a JWT-based frontend auth flow.",
+      "Delivered a full-featured prompt library page by building CRUD operations (create, edit, delete, view) and type-based filtering on a data table, connecting frontend UI to backend API endpoints for real-time organization-scoped prompt management.",
+      "Developed frontend layout with TailwindCSS and applying Feature Sliced Design to organize the pages, widgets, and UI of the design.",
     ],
   },
   {
@@ -59,7 +84,7 @@ const EXPERIENCES: Experience[] = [
     dates: "March 2026 - Present",
     bullets: [
       "Maintaining and updating the SWE website pages with forms, events, newsletters and other materials or updates that are required.",
-      "Overseeing the BeeHive Project Program: creating applications, interviewing and selecting candidates, budgeting materials, hosting check-ins with teams, and ensuring progress is made for approved projects.",
+      "Overseeing the BeeHive Project Program: hosting check-ins with team members and ensuring progress is made for approved projects.",
       "Introduce SWE members to various technical areas in the engineering space by planning 2-3 introductory workshops each quarter.",
       "Seeking out technical development opportunities for SWE members to attend, including showcases, workshops, and collaborations.",
     ],
@@ -128,11 +153,13 @@ const EXPERIENCES: Experience[] = [
 
 function WindowChrome({ filename }: { filename: string }) {
   return (
-    <div className="flex items-center gap-1.5 border-b border-[#2A2536] px-4 py-2.5">
+    <div className="flex items-center gap-1.5 border-b border-border px-4 py-2.5">
       <span className="h-2.5 w-2.5 rounded-full bg-[#E2857A]/70" />
       <span className="h-2.5 w-2.5 rounded-full bg-[#E5C77A]/70" />
       <span className="h-2.5 w-2.5 rounded-full bg-[#8FE3C0]/70" />
-      <span className="ml-3 font-mono text-xs text-[#7C6A9C]">{filename}</span>
+      <span className="ml-3 font-mono text-xs text-text-subtle">
+        {filename}
+      </span>
     </div>
   );
 }
@@ -153,17 +180,17 @@ function ExperienceFlipCard({ exp }: { exp: Experience }) {
         }`}
       >
         {/* FRONT */}
-        <div className="absolute inset-0 flex flex-col overflow-hidden rounded-lg border border-[#2A2536] bg-[#1C1926]/80 backdrop-blur transition-all duration-300 [backface-visibility:hidden] group-hover:border-[#7F77DD] group-hover:shadow-[0_8px_30px_-8px_#7F77DD55]">
+        <div className="absolute inset-0 flex flex-col overflow-hidden rounded-lg border border-border bg-surface/80 backdrop-blur transition-all duration-300 [backface-visibility:hidden] group-hover:border-accent-secondary group-hover:shadow-[0_8px_30px_-8px_rgb(var(--shadow-glow)/0.33)]">
           <WindowChrome filename={exp.filename} />
           <div className="flex flex-1 flex-col items-center justify-center gap-2 p-6 text-center">
-            <h3 className="text-lg font-semibold text-[#EDEAF6]">
-              {exp.position}
-            </h3>
-            <p className="font-mono text-sm text-[#9691AA]">@ {exp.company}</p>
-            <p className="font-mono text-xs italic text-[#7C6A9C]">
+            <h3 className="text-lg font-semibold text-text">{exp.position}</h3>
+            <p className="font-mono text-sm text-text-secondary">
+              @ {exp.company}
+            </p>
+            <p className="font-mono text-xs italic text-text-subtle">
               {exp.dates}
             </p>
-            <span className="mt-4 flex items-center gap-1.5 font-mono text-[11px] text-[#5C5670] group-hover:text-[#7C6A9C]">
+            <span className="mt-4 flex items-center gap-1.5 font-mono text-[11px] text-text-faint group-hover:text-text-subtle">
               <RotateCcw size={11} />
               click to view details
             </span>
@@ -171,16 +198,16 @@ function ExperienceFlipCard({ exp }: { exp: Experience }) {
         </div>
 
         {/* BACK */}
-        <div className="absolute inset-0 flex flex-col overflow-hidden rounded-lg border border-[#7F77DD] bg-[#1C1926]/95 shadow-[0_8px_30px_-8px_#7F77DD55] backdrop-blur [backface-visibility:hidden] [transform:rotateY(180deg)]">
+        <div className="absolute inset-0 flex flex-col overflow-hidden rounded-lg border border-accent-secondary bg-surface/95 shadow-[0_8px_30px_-8px_rgb(var(--shadow-glow)/0.33)] backdrop-blur [backface-visibility:hidden] [transform:rotateY(180deg)]">
           <WindowChrome filename={exp.filename} />
           <div className="flex-1 overflow-y-auto p-4">
             <ul className="space-y-2">
               {exp.bullets.map((b, i) => (
                 <li
                   key={i}
-                  className="flex gap-2 text-[13px] leading-relaxed text-[#C9C5D9]"
+                  className="flex gap-2 text-[13px] leading-relaxed text-text-muted"
                 >
-                  <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#B8A6FF]" />
+                  <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-accent" />
                   {b}
                 </li>
               ))}
@@ -196,19 +223,15 @@ export default function ExperiencePage() {
   return (
     <div className="mx-auto max-w-6xl py-16">
       <div className="px-6 md:px-12">
-        <h1 className="mb-1 text-4xl font-semibold text-[#EDEAF6]">
+        <h1 className="mb-1 text-4xl font-semibold text-text">
           // Leadership &amp; Experience
         </h1>
-        <p className="mb-8 font-mono text-[11px] text-[#5C5670] md:hidden">
+        <p className="mb-8 font-mono text-[11px] text-text-faint md:hidden">
           swipe to see more →
         </p>
         <p className="hidden md:mb-10 md:block" />
       </div>
 
-      {/*
-        Mobile: horizontal snap-scroll, one (mostly full-width) card at a time, so text stays readable.
-        md+: reverts to a fixed 3-column grid, matching the "3 files per row" layout.
-      */}
       <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-12 md:pb-0">
         {EXPERIENCES.map((exp) => (
           <div
