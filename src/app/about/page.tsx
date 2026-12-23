@@ -1,14 +1,9 @@
 import React from "react";
+import SkillFiles from "@/components/SkillFiles";
 
 type EditorWindowProps = {
   filename: string;
   children: React.ReactNode;
-};
-
-type SkillFileProps = {
-  name: string;
-  badge: string;
-  badgeColor: string;
 };
 
 function EditorWindow({ filename, children }: EditorWindowProps) {
@@ -28,52 +23,6 @@ function EditorWindow({ filename, children }: EditorWindowProps) {
     </div>
   );
 }
-
-function SkillFile({ name, badge, badgeColor }: SkillFileProps) {
-  return (
-    <div className="w-[104px]">
-      <div className="relative flex h-[124px] flex-col items-center rounded-md border border-border bg-surface/80 px-2 pb-4 pt-2 backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-accent-secondary hover:shadow-[0_8px_24px_-8px_rgb(var(--shadow-glow)/0.33)]">
-        <div
-          className="skillborder absolute right-0 top-0 h-0 w-0"
-          style={{
-            borderStyle: "solid",
-            borderWidth: "0 14px 14px 0",
-            borderColor:
-              "transparent rgb(var(--border)) transparent transparent",
-          }}
-        />
-        <span className="mb-2 text-center font-mono text-[10px] leading-tight text-text-secondary">
-          {name}
-        </span>
-        <div
-          className="mt-auto flex h-9 w-9 items-center justify-center rounded-full font-mono text-xs font-medium"
-          style={{ backgroundColor: badgeColor + "22", color: badgeColor }}
-        >
-          {badge}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-const languages = [
-  { name: "C++", badge: "C++", color: "#8FA8E8" },
-  { name: "JavaScript", badge: "JS", color: "#E5C77A" },
-  { name: "HTML", badge: "5", color: "#E2857A" },
-  { name: "CSS", badge: "3", color: "#8FA8E8" },
-  { name: "Python", badge: "PY", color: "#E5C77A" },
-];
-const frameworks = [
-  { name: "React", badge: "⚛", color: "#7DD3E8" },
-  { name: "Next.js", badge: "N", color: "#C9C5D9" },
-  { name: "Vue.js", badge: "V", color: "#8FE3C0" },
-  { name: "Tailwind CSS", badge: "~", color: "#7DD3E8" },
-];
-const other = [
-  { name: "Gemini API", badge: "G", color: "#B8A6FF" },
-  { name: "GCP", badge: "☁", color: "#8FA8E8" },
-  { name: "Figma", badge: "F", color: "#E2857A" },
-];
 
 export default function AboutPage() {
   return (
@@ -165,59 +114,7 @@ export default function AboutPage() {
           </EditorWindow>
         </div>
 
-        <section>
-          <h2 className="mb-10 text-4xl font-semibold">
-            // Skills &amp; Tech Stack
-          </h2>
-
-          <div className="mb-8">
-            <p className="mb-3 font-mono text-xs tracking-widest text-text-subtle">
-              LANGUAGES
-            </p>
-            <div className="flex flex-wrap gap-3">
-              {languages.map((s) => (
-                <SkillFile
-                  key={s.name}
-                  name={s.name}
-                  badge={s.badge}
-                  badgeColor={s.color}
-                />
-              ))}
-            </div>
-          </div>
-
-          <div className="mb-8">
-            <p className="mb-3 font-mono text-xs tracking-widest text-text-subtle">
-              FRAMEWORKS
-            </p>
-            <div className="flex flex-wrap gap-3">
-              {frameworks.map((s) => (
-                <SkillFile
-                  key={s.name}
-                  name={s.name}
-                  badge={s.badge}
-                  badgeColor={s.color}
-                />
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <p className="mb-3 font-mono text-xs tracking-widest text-text-subtle">
-              OTHER
-            </p>
-            <div className="flex flex-wrap gap-3">
-              {other.map((s) => (
-                <SkillFile
-                  key={s.name}
-                  name={s.name}
-                  badge={s.badge}
-                  badgeColor={s.color}
-                />
-              ))}
-            </div>
-          </div>
-        </section>
+        <SkillFiles />
       </main>
     </div>
   );
