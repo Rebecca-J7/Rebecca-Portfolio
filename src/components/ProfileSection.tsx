@@ -3,14 +3,14 @@ import { Paperclip, Mail, Linkedin, Github, FileText } from "lucide-react";
 
 function ProfileFolder() {
   return (
-    <div className="relative mb-28 mt-16 max-w-xl">
+    <div className="relative mb-12 mt-8 w-full max-w-xl md:mb-28 md:mt-16">
       {/* folder tab */}
       <div className="absolute -top-11 left-8 rounded-t-md border border-b-0 border-border bg-surface px-5 py-3">
         <span className="font-mono text-sm text-accent">profile.folder</span>
       </div>
 
-      <div className="flex gap-6 rounded-lg border border-border bg-surface/80 p-8 backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-accent-secondary hover:shadow-[0_8px_30px_-8px_rgb(var(--shadow-glow)/0.33)]">
-        <div className="relative flex h-72 w-52 shrink-0 items-center justify-center rounded border border-border bg-surface-sunken">
+      <div className="flex flex-col gap-6 rounded-lg border border-border bg-surface/80 p-5 backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-accent-secondary hover:shadow-[0_8px_30px_-8px_rgb(var(--shadow-glow)/0.33)] sm:flex-row sm:p-8">
+        <div className="relative mx-auto flex h-64 w-48 shrink-0 items-center justify-center rounded border border-border bg-surface-sunken sm:mx-0 sm:h-72 sm:w-52">
           <Paperclip
             className="absolute -left-3 -top-3 -rotate-180 text-accent"
             size={32}
@@ -59,7 +59,7 @@ function ContactWindow() {
   ];
 
   return (
-    <div className="mb-20 mt-28 w-72 shrink-0 overflow-hidden rounded-lg border border-border bg-surface/80 backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-accent-secondary hover:shadow-[0_8px_30px_-8px_rgb(var(--shadow-glow)/0.33)]">
+    <div className="mb-16 mt-0 w-full max-w-sm shrink-0 overflow-hidden rounded-lg border border-border bg-surface/80 backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-accent-secondary hover:shadow-[0_8px_30px_-8px_rgb(var(--shadow-glow)/0.33)] md:mb-20 md:mt-28 md:w-72">
       <div className="flex items-center gap-1.5 border-b border-border px-4 py-2.5">
         <span className="h-2.5 w-2.5 rounded-full bg-[#E2857A]/70" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#E5C77A]/70" />
@@ -89,7 +89,7 @@ function ContactWindow() {
 
 export default function ProfileSection() {
   return (
-    <div className="mt-16 flex flex-col items-start justify-center gap-10 md:flex-row">
+    <div className="mt-16 flex w-full flex-col items-center justify-center gap-8 px-6 md:flex-row md:items-start md:gap-10">
       <ProfileFolder />
       <ContactWindow />
     </div>

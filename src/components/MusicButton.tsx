@@ -7,13 +7,15 @@ const MusicButton: React.FC = () => {
   const audioRef = React.useRef<HTMLAudioElement | null>(null);
 
   const togglePlayPause = () => {
-    if (audioRef.current) {
-      if (isPlaying) {
-        audioRef.current.pause();
-      } else {
-        audioRef.current.play();
-      }
-      setIsPlaying(!isPlaying);
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    if (audio.paused) {
+      void audio.play().catch((error: unknown) => {
+        console.error("Unable to play music.", error);
+      });
+    } else {
+      audio.pause();
     }
   };
 
@@ -29,7 +31,13 @@ const MusicButton: React.FC = () => {
 
       <p className="font-mono text-xs text-text-muted">lofi serendipity</p>
 
-      <audio ref={audioRef} src="/btsserendipitylofi.mp3" />
+      <audio
+        ref={audioRef}
+        src="/btsserendipitylofi.mp3"
+        loop
+        onPlay={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
+      />
     </div>
   );
 };

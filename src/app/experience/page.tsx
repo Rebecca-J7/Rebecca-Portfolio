@@ -8,6 +8,7 @@ type Experience = {
   company: string;
   role: string;
   dates: string;
+  impact: string;
   bullets: string[];
 };
 
@@ -18,10 +19,12 @@ const EXPERIENCES: Experience[] = [
     company: "Engineers For Good",
     role: "Steward",
     dates: "September 2026 - Present",
+    impact:
+      "Helping students turn first contributions into meaningful project work.",
     bullets: [
-      "Serve as the first touchpoint for students on campus who are looking to get involved in a high impact technical project.",
-      "Mentor and educate volunteers on how to contribute to EFG projects: setting up local enviornment, understanding workflows, familiarizing with techstack, creating PRs, and writing tests.",
-      "Attend weekly volunteer meetings and delegate tasks to volunteers according to their skill level and interests.",
+      "Welcome students interested in contributing to high-impact technical projects.",
+      "Onboard volunteers on setup, workflows, tech stack, pull requests, and testing.",
+      "Delegate weekly tasks based on volunteer skills and interests.",
     ],
   },
   {
@@ -30,12 +33,11 @@ const EXPERIENCES: Experience[] = [
     company: "Engineers For Good",
     role: "Software Engineer Volunteer",
     dates: "August 2025 - Present",
+    impact: "Automated infographic creation with Gemini-powered tooling.",
     bullets: [
-      "Researched and evaluated AI platforms for automated infographic generation, identifying effective solutions for content creation.",
-      "Collaborated in sprint planning and standups (GitHub and Slack) to coordinate with frontend and backend.",
-      "Implemented a Google Gemini API connection and developed a service to generate infographics from prompt text, enabling automated content creation without user interaction.",
-      "Tested and validated AI-generated outputs, integrating the service into the Newsletters platform and ensuring reliability for reuse across other services.",
-      "Working on the full stack integration of sign up/log page.",
+      "Evaluated AI platforms for automated infographic generation.",
+      "Built a Gemini-powered service to generate infographics from prompts and integrated it into Newsletters.",
+      "Validated generated content for reliable reuse across services.",
     ],
   },
   {
@@ -44,11 +46,12 @@ const EXPERIENCES: Experience[] = [
     company: "Engineers For Good",
     role: "Software Engineer Intern",
     dates: "June 2026 - September 2026",
+    impact:
+      "Built reusable API and authentication foundations for a full-stack platform.",
     bullets: [
-      "Built a reusable HTTP client (http-client.ts) to standardize API requests across the social amplification platform's frontend, reducing duplicate request logic across features.",
-      "Implemented secure sign-in functionality by building JWT token and session cookie generation on login, integrating a Firebase Admin SDK backend with a JWT-based frontend auth flow.",
-      "Delivered a full-featured prompt library page by building CRUD operations (create, edit, delete, view) and type-based filtering on a data table, connecting frontend UI to backend API endpoints for real-time organization-scoped prompt management.",
-      "Developed frontend layout with TailwindCSS and applying Feature Sliced Design to organize the pages, widgets, and UI of the design.",
+      "Standardized frontend API requests with a reusable HTTP client, reducing duplicate logic.",
+      "Implemented secure sign-in with Firebase Admin, JWTs, and session cookies.",
+      "Built an organization-scoped prompt library with CRUD tools and type filtering.",
     ],
   },
   {
@@ -57,10 +60,11 @@ const EXPERIENCES: Experience[] = [
     company: "UCR BCOE",
     role: "Peer Academic Advisor",
     dates: "January 2025 - Present",
+    impact: "Connecting students to advising and academic success resources.",
     bullets: [
-      "Serve as the first point of contact for students, faculty, staff, and community members, delivering excellent customer service and resolving inquiries efficiently.",
-      "Assist the Advising team during quarterly drop-in hours by managing check-ins, assessing advising needs, and directing students to appropriate resources.",
-      "Develop and present guidance on course registration, student success, and engagement, while updating academic resources to reflect current policies and procedures.",
+      "Resolve inquiries as a first point of contact for students and campus visitors.",
+      "Manage drop-in check-ins, assess advising needs, and connect students with resources.",
+      "Guide students on course registration and success resources; keep materials current.",
     ],
   },
   {
@@ -69,11 +73,11 @@ const EXPERIENCES: Experience[] = [
     company: "WINC",
     role: "Vice President",
     dates: "March 2026 - Present",
+    impact: "Coordinating 10+ events and cross-functional Rosehack planning.",
     bullets: [
-      "Collaborating with the president and board members to host 10+ board meetings, plan 10+ events, and delegate tasks.",
-      "Oversee the planning and execution of Rosehack through check-ins discussing marketing, SWE, and operations with the president, directors, and committees.",
-      "Managing internal affairs including operations, communication within board, events and room bookings, and overseeing the execution of events and initiatives.",
-      "Managing external affairs including outreach communication for large scale collaborations including K-12 schools, conferences, company tours or guest speakers, etc.",
+      "Coordinate 10+ board meetings and events, delegating work across the team.",
+      "Oversee Rosehack planning with marketing, engineering, and operations teams.",
+      "Manage club operations and outreach for school and industry partnerships.",
     ],
   },
   {
@@ -82,11 +86,12 @@ const EXPERIENCES: Experience[] = [
     company: "SWE @ UCR",
     role: "Technical Development Co-Chair",
     dates: "March 2026 - Present",
+    impact:
+      "Expanding technical opportunities through workshops and project mentorship.",
     bullets: [
-      "Maintaining and updating the SWE website pages with forms, events, newsletters and other materials or updates that are required.",
-      "Overseeing the BeeHive Project Program: hosting check-ins with team members and ensuring progress is made for approved projects.",
-      "Introduce SWE members to various technical areas in the engineering space by planning 2-3 introductory workshops each quarter.",
-      "Seeking out technical development opportunities for SWE members to attend, including showcases, workshops, and collaborations.",
+      "Maintain SWE website pages, forms, events, and newsletters.",
+      "Lead BeeHive project check-ins and support teams in making progress.",
+      "Plan 2–3 introductory workshops each quarter and connect members with technical opportunities.",
     ],
   },
   {
@@ -95,11 +100,12 @@ const EXPERIENCES: Experience[] = [
     company: "WINC @ UCR",
     role: "Operations",
     dates: "March 2025 - March 2026",
+    impact:
+      "Supported 10+ events per quarter and grew outreach to 200+ contacts.",
     bullets: [
-      "Prepared materials, streamlined logistics, and supported board members in executing 10+ events per quarter.",
-      "Managed and updated the WINC calendar with 30+ events, Google Drive with organized position folders, and communication channels, improving inter-club coordination and planning efficiency.",
-      "Initiated and created weekly newsletters and collected 200+ email contacts, enhancing promotion of events and increasing participant turnout.",
-      "Hosted a Digital Wellbeing workshop for 15+ attendees, providing guidance on managing screen time and promoting healthy digital habits.",
+      "Streamlined logistics for 10+ events per quarter.",
+      "Managed a 30+ event calendar, shared files, and club communications.",
+      "Launched weekly newsletters, grew outreach to 200+ contacts, and hosted a wellbeing workshop for 15+ attendees.",
     ],
   },
   {
@@ -108,10 +114,12 @@ const EXPERIENCES: Experience[] = [
     company: "SWE @ UCR",
     role: "Webmaster",
     dates: "April 2025 - March 2026",
+    impact:
+      "Revived SWE's website and improved its usability and accessibility.",
     bullets: [
-      "Revived the organization’s website by creating a maintenance guide and redesigning pages according to UI/UX principles, improving usability and accessibility.",
-      "Supported the marketing committee by contributing to 10+ events, ensuring smooth execution and alignment with organizational goals.",
-      "Collaborated in weekly meetings with chairs and committees to track progress, integrate feedback, and maintain consistent communication across teams.",
+      "Revived SWE's website with a maintenance guide and usability-focused redesign.",
+      "Supported delivery of 10+ marketing events.",
+      "Coordinated with chairs and committees to track progress and incorporate feedback.",
     ],
   },
   {
@@ -120,11 +128,12 @@ const EXPERIENCES: Experience[] = [
     company: "ACM @ UCR",
     role: "VP of Marketing",
     dates: "March 2025 - March 2026",
+    impact:
+      "Boosted event visibility with coordinated social campaigns and content.",
     bullets: [
-      "Designed flyers and multimedia posts for multiple platforms to promote ACM events and initiatives.",
-      "Collaborated with the VP of External Affairs and Executive Board to create content and coordinate promotion of applications, programs, and project divisions.",
-      "Implemented a quarterly social media calendar to track post frequency and platform engagement, improving visibility and event participation.",
-      "Created transition materials and Figma tutorials for future marketing team members, ensuring continuity and knowledge transfer.",
+      "Created flyers and multimedia posts promoting ACM events and initiatives.",
+      "Introduced a quarterly social calendar to improve visibility and participation.",
+      "Prepared transition guides and Figma tutorials for incoming marketing members.",
     ],
   },
   {
@@ -133,21 +142,12 @@ const EXPERIENCES: Experience[] = [
     company: "ACM @ UCR",
     role: "Web Developer & Designer",
     dates: "September 2024 - March 2025",
+    impact: "Built websites for 3 UCR clubs and streamlined reusable UI.",
     bullets: [
-      "Collaborated with team members and leads to design and implement websites for 3 UCR clubs.",
-      "Delivered 1–2 weekly tasks utilizing Figma, ESLint, Next.js and Tailwind CSS, and Prettier.",
-      "Enhanced site functionality by implementing state-based scroll features, animating page elements, and reducing code redundancy through modular component design.",
-      "Applied UI/UX principles to organize components, optimize navigation, and balance visual elements for improved user experience.",
-      "Contributed to agile development cycles by attending weekly meetings to track progress, integrate feedback, and maintain design consistency.",
+      "Designed and built websites for 3 UCR clubs.",
+      "Delivered 1–2 weekly tasks using Figma, Next.js, and Tailwind CSS.",
+      "Improved navigation and interactions with reusable components, scroll features, and animations.",
     ],
-  },
-  {
-    filename: "file-empty.txt",
-    position: "Coming Soon",
-    company: "[insert company name]",
-    role: "Coming Soon",
-    dates: "[insert date]",
-    bullets: ["More details coming soon!"],
   },
 ];
 
@@ -186,6 +186,9 @@ function ExperienceFlipCard({ exp }: { exp: Experience }) {
             <h3 className="text-lg font-semibold text-text">{exp.position}</h3>
             <p className="font-mono text-sm text-text-secondary">
               @ {exp.company}
+            </p>
+            <p className="max-w-[15rem] border-l-2 border-accent pl-3 text-left text-sm font-medium leading-snug text-accent">
+              {exp.impact}
             </p>
             <p className="font-mono text-xs italic text-text-subtle">
               {exp.dates}
