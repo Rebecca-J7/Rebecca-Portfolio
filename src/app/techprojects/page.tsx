@@ -325,6 +325,7 @@ function Key({
 export default function ProjectsPage() {
   const [active, setActive] = useState(PROJECTS[0]);
   const [selectedImage, setSelectedImage] = useState(0);
+  const [hoveredImage, setHoveredImage] = useState<string | null>(null);
 
   const activeImages = [active.image1, active.image2].filter(
     (image): image is string => Boolean(image),
@@ -518,6 +519,12 @@ export default function ProjectsPage() {
                       key={displayedImage}
                       src={displayedImage}
                       alt={`${active.name} preview ${selectedImage + 1}`}
+                      onPointerEnter={(event) => {
+                        if (event.pointerType === "mouse") {
+                          setHoveredImage(displayedImage);
+                        }
+                      }}
+                      onPointerLeave={() => setHoveredImage(null)}
                       className="mx-auto block h-auto max-h-[560px] w-full rounded object-contain"
                     />
                   ) : (
@@ -697,6 +704,12 @@ export default function ProjectsPage() {
                 <img
                   src={displayedImage}
                   alt={`${active.name} preview ${selectedImage + 1}`}
+                  onPointerEnter={(event) => {
+                    if (event.pointerType === "mouse") {
+                      setHoveredImage(displayedImage);
+                    }
+                  }}
+                  onPointerLeave={() => setHoveredImage(null)}
                   className="mx-auto block h-auto max-h-[560px] w-full object-contain"
                 />
               </div>
@@ -770,6 +783,21 @@ export default function ProjectsPage() {
           </div>
         </div>
       </div>
+
+      {hoveredImage && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-[100] flex animate-[fadeIn_0.2s_ease] items-center justify-center bg-black/70 p-4 backdrop-blur-sm sm:p-6"
+        >
+          <div className="flex h-[90vh] w-[92vw] max-w-[1100px] items-center justify-center rounded-xl border border-border bg-surface-sunken/95 p-3 shadow-2xl">
+            <img
+              src={hoveredImage}
+              alt=""
+              className="h-full w-full object-contain"
+            />
+          </div>
+        </div>
+      )}
 
       <style>{`
         @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
