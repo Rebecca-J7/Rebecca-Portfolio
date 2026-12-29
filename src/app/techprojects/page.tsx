@@ -8,8 +8,7 @@ type Project = {
   ext: string;
   extColor: string;
   bullets: string[];
-  image1?: string;
-  image2?: string;
+  images?: string[];
   tags: string[];
   repo?: string;
   live?: string;
@@ -31,8 +30,7 @@ const PROJECTS: Project[] = [
       "Resolved a cross-platform architecture challenge by redesigning the parser from regex to the tree-sitter AST library, enabling a shared parsing pipeline reused by all 7+ detector classes on the team.",
       "Enhanced tool usability by implementing an auto-fix feature that lets users apply automatic code corrections to 3 of 4 redundancy checks directly from detected warnings.",
     ],
-    image1: "/SmellyCode1.png",
-    image2: "/SmellyCode2.png",
+    images: ["/SmellyCode1.png", "/SmellyCode2.png"],
     tags: ["C++", "Tree-Sitter AST Library", "Call-Graph Analysis"],
     repo: "https://github.com/UCR-CS-179K-Summer-2026/project4",
     live: "https://ucr-cs-179k-summer-2026.github.io/project4/",
@@ -49,8 +47,13 @@ const PROJECTS: Project[] = [
       "Designed a confidence-threshold system (40%) that triggers elaboration prompts on vague quiz responses for more accurate results.",
       "Drove development with TDD, reaching 40 passing tests across storage, recommendation, engine, and interface layers.",
     ],
-    image1: "/StudySpace1.png",
-    image2: "/StudySpace2.png",
+    images: [
+      "/StudySpace1.png",
+      "/StudySpace2.png",
+      "/StudySpace3.png",
+      "/StudySpace4.png",
+      "/StudySpace5.png",
+    ],
     tags: [
       "Python",
       "FastAPI",
@@ -76,8 +79,7 @@ const PROJECTS: Project[] = [
       "Connected ESP32-CAM hardware to a Supabase backend so captured cabinet images translate into live product counts on the map's API.",
       "Trained an Edge Impulse computer vision model (30–50+ labeled images across pad, tampon, and empty classes) for on-device classification with 85.7% accuracy.",
     ],
-    image1: "/LunaGrid1.jpg",
-    image2: "/LunaGrid2.png",
+    images: ["/LunaGrid1.jpg", "/LunaGrid2.png"],
     tags: [
       "React",
       "Tailwind",
@@ -100,8 +102,7 @@ const PROJECTS: Project[] = [
       "Contributed to a map-based visualization feature that enables uploaded CSV data to display report locations and highlight accessibility problem areas.",
       "Implemented location capture functionality using the Browser Geolocation API, enabling users to submit reports tied to their current coordinates.",
     ],
-    image1: "/RAccessible1.png",
-    image2: "/RAccessible2.png",
+    images: ["/RAccessible1.png", "/RAccessible2.png", "/Raccessible3.png"],
     tags: [
       "Vue 3",
       "Vite",
@@ -123,8 +124,7 @@ const PROJECTS: Project[] = [
       "Implemented real-time object identification using Python and PyTorch with webcam input and averaged predictions to improve classification reliability.",
       "Integrated software and hardware by transmitting classification results from Python to an Arduino, triggering servo-controlled bin openings and OLED user prompts.",
     ],
-    image1: "/Ecosort1.jpg",
-    image2: "/Ecosort2.jpg",
+    images: ["/Ecosort1.jpg", "/Ecosort2.jpg"],
     tags: ["Python", "Numpy", "OpenCV", "TensorFlow", "Arduino"],
     repo: "https://github.com/Rebecca-J7/EcoSort",
     devpost: "https://devpost.com/software/ecosort-y7r8ig",
@@ -139,8 +139,12 @@ const PROJECTS: Project[] = [
       "Implemented collaborative folder features allowing users to save posts, invite others to contribute, and engage in shared discussions, enhancing content exchange and user interaction.",
       "Aligned project design with historical technology principles, incorporating reception, marketization, moderation, and preservation to emphasize thoughtful user engagement.",
     ],
-    image1: "/Microblog1.png",
-    image2: "/Microblog2.png",
+    images: [
+      "/Microblog1.png",
+      "/Microblog2.png",
+      "/Microblog3.png",
+      "/Microblog4.png",
+    ],
     tags: ["JavaScript", "Firebase", "HTML/CSS"],
     repo: "https://github.com/Rebecca-J7/CS110-Project",
     live: "https://cs110-aa317.web.app/",
@@ -155,8 +159,7 @@ const PROJECTS: Project[] = [
       "Implemented core features including room scanning with the camera, appliance usage tracking, weekly summaries, and an energy cost calculator to guide informed decision-making.",
       "Conducted user research and UI/UX design in Figma, creating wireframes, user personas, surveys, and user flows to optimize usability and enhance engagement.",
     ],
-    image1: "/Kwhatt1.png",
-    image2: "/Kwhatt2.png",
+    images: ["/Kwhatt1.png", "/Kwhatt2.png"],
     tags: ["Figma"],
     devpost: "https://devpost.com/software/wattwise-name-tbd",
     design:
@@ -172,8 +175,7 @@ const PROJECTS: Project[] = [
       "Designed and assembled the rig using 3D-printed and cardboard components to house the stepper motor, joystick, and LED matrix, which displays a countdown for filming synchronization.",
       "Implemented precise motion control and 360° rotation capabilities to enable repeatable camera movements for time-lapse, stop-motion, and cinematic recordings.",
     ],
-    image1: "/SmoothShot1.jpg",
-    image2: "/SmoothShot2.jpg",
+    images: ["/SmoothShot1.jpg", "/SmoothShot2.jpg"],
     tags: ["Arduino", "C++"],
     repo: "https://github.com/Rebecca-J7/SmoothShot",
     devpost: "https://devpost.com/software/smoothshot",
@@ -188,8 +190,7 @@ const PROJECTS: Project[] = [
       "Engineered an Arduino-powered pill dispenser and sun tracker with LED feedback and motorized rotation, enabling users to monitor sunlight exposure and receive pill reminders.",
       "Developed an interactive website to educate users on vitamin D deficiency and available treatments, integrating credible health resources and clear UX design.",
     ],
-    image1: "/Vitamin1.jpg",
-    image2: "/Vitamin2.png",
+    images: ["/Vitamin1.jpg", "/Vitamin2.png"],
     tags: ["Arduino", "C++", "TailwindCSS"],
     repo: "https://github.com/Rebecca-J7/Vitamin-D-Ficiency",
     devpost: "https://devpost.com/software/vitamin-d-ficiency",
@@ -204,8 +205,7 @@ const PROJECTS: Project[] = [
       "Integrated sensors including a photoresistor, DHT11, HC-SR04, and a passive buzzer to measure environmental conditions and trigger visual or auditory alerts.",
       "Programmed and synchronized multiple sensor components in C++ to operate simultaneously, enhancing understanding of embedded systems and real-time data processing.",
     ],
-    image1: "/Plant1.jpg",
-    image2: "/Plant2.jpg",
+    images: ["/Plant1.jpg", "/Plant2.jpg"],
     tags: ["Arduino"],
     repo: "https://github.com/Rebecca-J7/Rosehack-2025/tree/main",
     devpost: "https://devpost.com/software/rosehack-2025",
@@ -220,8 +220,7 @@ const PROJECTS: Project[] = [
       "Improved software reliability by designing and implementing Google Tests and debugging with Valgrind, resulting in 100% resolution of all detected memory leaks.",
       "Planned and documented system architecture by creating Navigation and Class Diagrams, and Screen Layouts to clarify relationships between modules and improve development efficiency.",
     ],
-    image1: "/Playlist1.png",
-    image2: "/Playlist2.png",
+    images: ["/Playlist1.png", "/Playlist2.png"],
     tags: ["C++"],
     repo: "https://github.com/cs100/final-project-the-kitchen",
   },
@@ -235,8 +234,7 @@ const PROJECTS: Project[] = [
       "Delivered 1–2 weekly tasks including embedding links, fixing code redundancy, and optimizing components for responsive design using Next.js and Tailwind CSS.",
       "Enhanced site functionality by implementing state-based scroll features, animating page elements, and reducing code redundancy through modular component design.",
     ],
-    image1: "/TKD1.png",
-    image2: "/TKD2.png",
+    images: ["/TKD1.png", "/TKD2.png"],
     tags: ["React", "TypeScript", "TailwindCSS"],
     live: "https://tkd.ucrhighlanders.org/",
   },
@@ -250,8 +248,7 @@ const PROJECTS: Project[] = [
       "Applied UI/UX principles learned from ACM workshops to organize components, optimize navigation, and balance visual design elements for improved user experience.",
       "Iterated on design feedback from club leads to refine layouts, labeling, and component duplication, resulting in an efficient and cohesive website prototype.",
     ],
-    image1: "/3D1.png",
-    image2: "/3D2.png",
+    images: ["/3D1.png", "/3D2.png"],
     tags: ["Figma"],
     design:
       "https://www.figma.com/design/M5lBBZmtmt9YTyDL8j5lZk/3D-Club-Website?node-id=0-1&t=5R5b1lc4Z6hBW3HQ-1",
@@ -327,9 +324,7 @@ export default function ProjectsPage() {
   const [selectedImage, setSelectedImage] = useState(0);
   const [hoveredImage, setHoveredImage] = useState<string | null>(null);
 
-  const activeImages = [active.image1, active.image2].filter(
-    (image): image is string => Boolean(image),
-  );
+  const activeImages = (active.images ?? []).filter(Boolean).slice(0, 6);
   const displayedImage = activeImages[selectedImage] ?? activeImages[0];
   const activeIndex = PROJECTS.findIndex(
     (project) => project.name === active.name,
